@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+
+                  import 'package:flutter/material.dart';
 import 'contacts_screen.dart';
 import 'sos_screen.dart';
+import 'location_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -36,8 +38,7 @@ class HomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        const SosScreen(),
+                    builder: (context) => const SosScreen(),
                   ),
                 );
               },
@@ -57,6 +58,20 @@ class HomeScreen extends StatelessWidget {
               },
               icon: const Icon(Icons.contacts),
               label: const Text('Emergency Contacts'),
+            ),
+            const SizedBox(height: 15),
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const LocationScreen(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.location_on),
+              label: const Text('Live Location'),
             ),
           ],
         ),
