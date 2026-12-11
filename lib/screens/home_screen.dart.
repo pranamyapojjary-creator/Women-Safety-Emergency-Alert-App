@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'contacts_screen.dart';
+import 'sos_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -18,7 +19,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             const Icon(
               Icons.shield,
-              size: 100,
+              size: 90,
               color: Colors.pink,
             ),
             const SizedBox(height: 20),
@@ -36,28 +37,26 @@ class HomeScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) =>
+                        const SosScreen(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.warning),
+              label: const Text('SOS Emergency'),
+            ),
+            const SizedBox(height: 15),
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
                         const ContactsScreen(),
                   ),
                 );
               },
               icon: const Icon(Icons.contacts),
               label: const Text('Emergency Contacts'),
-            ),
-            const SizedBox(height: 15),
-            ElevatedButton.icon(
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('SOS feature will be added next.'),
-                  ),
-                );
-              },
-              icon: const Icon(Icons.warning),
-              label: const Text('SOS Emergency'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white,
-              ),
             ),
           ],
         ),
